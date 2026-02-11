@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yanolja Cloud Solution — API Documentation</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #1a2332;
+      --border: #2d3a4f;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --accent: #58a6ff;
+      --success: #3fb950;
+      --url: #79c0ff;
+      --code-bg: #161b22;
+      --header-bg: #161b22;
+      --sidebar-width: 260px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+    .page-header {
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .page-header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .page-header .subtitle {
+      margin: 0.25rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .layout {
+      display: flex;
+      flex-direction: row;
+      max-width: 1400px;
+      margin: 0 auto;
+      min-height: calc(100vh - 4rem);
+    }
+    .content-left {
+      order: 2;
+      flex: 1;
+      padding: 2rem;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .sidebar-right {
+      order: 1;
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 1.5rem 1.25rem;
+      position: sticky;
+      top: 4.5rem;
+      align-self: flex-start;
+      max-height: calc(100vh - 5rem);
+      overflow-y: auto;
+    }
+    .sidebar-right .toc-title {
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .sidebar-right .find-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+    .sidebar-right ul { list-style: none; padding: 0; margin: 0; }
+    .sidebar-right li { margin: 0.4rem 0; }
+    .sidebar-right a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: block;
+      padding: 0.2rem 0;
+    }
+    .sidebar-right a:hover { text-decoration: underline; }
+    @media (max-width: 900px) {
+      .layout { flex-direction: column; }
+      .sidebar-right {
+        width: 100%;
+        order: 1;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        max-height: none;
+      }
+      .content-left { order: 2; }
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--accent);
+      scroll-margin-top: 7rem;
+    }
+    h2:first-of-type { margin-top: 0; }
+    .api-meta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+    }
+    .api-meta span {
+      background: var(--card);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    .api-meta .method { color: var(--success); }
+    .api-meta .url { color: var(--url); word-break: break-all; }
+    pre, code {
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.85rem;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    pre {
+      padding: 1rem;
+      overflow-x: auto;
+      margin: 0.5rem 0 1rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    code { padding: 0.2em 0.4em; }
+    pre code { padding: 0; background: none; border: none; }
+    .label { font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem; font-size: 0.85rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    th { background: var(--card); color: var(--text-muted); font-weight: 600; }
+    tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <img class="header-image" alt="eZee Connectivity Portal" src="https://api.ezeetechnosys.com/wp-content/uploads/2025/08/ycsSymbol.png" title="eZee Connectivity Portal">
+    <p class="subtitle">Online PMS → FAS API Documentation · IPMS247 / eZee</p>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar-right" aria-label="Find section / Options">
+      <div class="toc-title">Find / Options</div>
+      <div class="find-label">Jump to section:</div>
+      <ul>
+        <li><a href="#login">Login API</a></li>
+        <li><a href="#config">Configuration API</a></li>
+        <li><a href="#sales">Sales API</a></li>
+        <li><a href="#receipt">Receipt API</a></li>
+        <li><a href="#payment">Payment API</a></li>
+        <li><a href="#journal">Journal API</a></li>
+        <li><a href="#incidental">Incidental API</a></li>
+        <li><a href="#account-ref">Account References</a></li>
+      </ul>
+    </aside>
+    <main class="content-left">
+  <p><strong>Official reference:</strong> <a href="https://api.ezeetechnosys.com/" target="_blank" rel="noopener">eZee Connectivity Portal (api.ezeetechnosys.com)</a> — Finance and related APIs. The content in this document is aligned with what is written on the official site.</p>
+  <p>This document describes the APIs used to integrate the Online PMS (Property Management System) with FAS (Financial Accounting System). All account-related APIs use the same base URL and require an authentication code. To use the API you must satisfy: (1) A valid hotel code, (2) An Authentication Token. Use the options on the left to find and jump to each section.</p>
+  <p><strong>Authentication failure (from api.ezeetechnosys.com):</strong> The API returns failed authentication attempts. Example JSON responses:</p>
+
+  <!-- ========== LOGIN API (Check Hotel Authentication) ========== -->
+  <h2 id="login">Login API — Check Hotel Authentication</h2>
+  <p><strong>Source:</strong> <a href="https://api.ezeetechnosys.com/" target="_blank" rel="noopener">api.ezeetechnosys.com</a> (Configuration → Check Hotel Authentication)</p>
+  <p>This API checks authentication and returns hotel information if authentication is valid. The API can return data in XML formats. The web service responds to HTTP POST requests.</p>
+  <div class="api-meta">
+    <span class="method">POST</span>
+    <span class="url">https://live.ipms247.com/index.php/page/service.pos2pms</span>
+  </div>
+  <p><strong>Header:</strong> Content-Type: application/xml</p>
+  <div class="label">Parameter</div>
+  <table>
+    <thead><tr><th>Name</th><th>Data Type</th><th>Description</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>auth *</td><td>VARCHAR(300)</td><td>Unique Authentication code</td><td>XXXXXXXXXXXXXXXXX</td></tr>
+      <tr><td>oprn *</td><td>VARCHAR(150)</td><td>Use Keyword &quot;gethotelinfo&quot;</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <div class="label">Request</div>
+  <pre><code>&lt;?xml version="1.0" standalone="yes"?&gt;
+&lt;request&gt;
+  &lt;auth&gt;xxxxxxxxxxxxxxxxxxxxxxxxxxxxx&lt;/auth&gt;
+  &lt;oprn&gt;gethotelinfo&lt;/oprn&gt;
+&lt;/request&gt;</code></pre>
+  <div class="label">Response</div>
+  <table>
+    <thead><tr><th>Name</th><th>Data Type</th><th>Description</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>status</td><td>String</td><td>Status value will be provided. Values: ok, error</td><td>ok</td></tr>
+      <tr><td>msg</td><td>String</td><td>Message result. Values: success or error message</td><td>success</td></tr>
+      <tr><td>hotelname</td><td>String</td><td>Name of Hotel</td><td>Hotel</td></tr>
+      <tr><td>hotelcode</td><td>Integer</td><td>ID of Room</td><td>xxxx</td></tr>
+    </tbody>
+  </table>
+  <div class="label">Success</div>
+  <pre><code>&lt;?xml version='1.0' standalone='yes'?&gt;
+&lt;response&gt;
+  &lt;status&gt;ok&lt;/status&gt;
+  &lt;msg&gt;success&lt;/msg&gt;
+  &lt;hotelname&gt;Mega Hills Hotel&lt;/hotelname&gt;
+  &lt;hotelcode&gt;xxxx&lt;/hotelcode&gt;
+&lt;/response&gt;</code></pre>
+  <div class="label">Error</div>
+  <pre><code>&lt;?xml version='1.0' standalone='yes'?&gt;
+&lt;response&gt;
+  &lt;status&gt;error&lt;/status&gt;
+  &lt;msg&gt;Invalid Authentication&lt;/msg&gt;
+&lt;/response&gt;</code></pre>
+  <div class="label">Error Codes</div>
+  <table>
+    <thead><tr><th>Errors</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>Hotel Code In-Active</td><td>The Property has been deactivated</td></tr>
+      <tr><td>API Authkey is deactivated</td><td>The Authcode/Key has been deactivated</td></tr>
+      <tr><td>Invalid Authentication</td><td>Invalid data</td></tr>
+      <tr><td>Bad Request</td><td>Invalid Request Parameter</td></tr>
+      <tr><td>Invalid API Request. Don't have this API access</td><td>Invalid Request Method</td></tr>
+    </tbody>
+  </table>
+  <p><em>For Finance APIs (Sales, Receipt, Payment, Journal, Incidental, Configuration) the same authentication code is used in the <code>auth_code</code> request parameter.</em></p>
+
+
+ <!-- ========== CONFIGURATION API (Retrieve Financial Accounts) ========== -->
+ <h2 id="config">Configuration API — Retrieve Financial Accounts</h2>
+ <p><strong>Source:</strong> <a href="https://api.ezeetechnosys.com/" target="_blank" rel="noopener">api.ezeetechnosys.com</a> (Finance → Retrieve Financial Accounts)</p>
+ <p>This API returns the full list of account and reference mappings (masters data) for the hotel. Each item has <code>headerid</code> / <code>header</code> (account head) and <code>descriptionunkid</code> / <code>description</code> / <code>descriptiontype</code> (e.g. room names, rate types, payment types, sources). Call this API once per hotel (or when configuration may have changed) and use the result to translate IDs in Sales, Receipt, Payment, Journal, and Incidental responses into the correct account names and codes in your accounting system.</p>
+ <div class="api-meta">
+   <span class="method">POST</span>
+   <span class="url">https://live.ipms247.com/index.php/page/service.PMSAccountAPI</span>
+ </div>
+ <p><strong>Header:</strong> Content-Type: application/json</p>
+ <div class="label">Parameter</div>
+ <table>
+   <thead><tr><th>Name</th><th>Data Type</th><th>Description</th><th>Example</th></tr></thead>
+   <tbody>
+     <tr><td>auth_code *</td><td>VARCHAR(300)</td><td>Unique Authentication code</td><td>xxxxxxxxxxxxxxxxxx-xxxx-xxxx-x</td></tr>
+     <tr><td>hotel_code *</td><td>INT(11)</td><td>Unique Hotel code</td><td>14527</td></tr>
+     <tr><td>requestfor *</td><td>VARCHAR(150)</td><td>Use Keyword &quot;XERO_GET_CONFIG_DATA&quot;</td><td>XERO_GET_CONFIG_DATA</td></tr>
+   </tbody>
+ </table>
+ <div class="label">Request</div>
+ <pre><code>{
+ "auth_code": "xxxxxxxxxxxxxxxxxx-xxxx-xxxx-x",
+ "hotel_code": "14527",
+ "requestfor": "XERO_GET_CONFIG_DATA"
+}</code></pre>
+ <div class="label">Response</div>
+ <table>
+   <thead><tr><th>Name</th><th>Data Type</th><th>Description</th><th>Example</th></tr></thead>
+   <tbody>
+     <tr><td>descriptionunkid</td><td>String</td><td>Unique ID for the description (e.g. account/sub-account)</td><td>1, 1452700000000000001</td></tr>
+     <tr><td>description</td><td>String</td><td>Description label (e.g. Revenue, room name, rate type)</td><td>Revenue, 1</td></tr>
+     <tr><td>descriptiontypeunkid</td><td>String</td><td>ID of description type</td><td>1, 2</td></tr>
+     <tr><td>descriptiontype</td><td>String</td><td>Type of description (e.g. SINGLE LEDGER, ROOM NAME)</td><td>SINGLE LEDGER, ROOM NAME</td></tr>
+     <tr><td>headerid</td><td>String</td><td>Account header ID (1–16)</td><td>1</td></tr>
+     <tr><td>header</td><td>String</td><td>Account header name</td><td>Room Revenue</td></tr>
+   </tbody>
+ </table>
+ <div class="label">Success (array of config items)</div>
+ <pre><code>[
+ {
+   "descriptionunkid": "1",
+   "description": "Revenue",
+   "descriptiontypeunkid": "1",
+   "descriptiontype": "SINGLE LEDGER",
+   "headerid": "1",
+   "header": "Room Revenue"
+ },
+ {
+   "descriptionunkid": "1452700000000000001",
+   "description": "1",
+   "descriptiontypeunkid": "2",
+   "descriptiontype": "ROOM NAME",
+   "headerid": "1",
+   "header": "Room Revenue"
+ }
+ // ... more items for Room Revenue, Extra Charges, Discount, Adjustment,
+ // Taxes, Payment Type, Folio Transfer, Guest Ledger, City Ledger,
+ // City Ledger - Customer, City Ledger Contra, Advance From Guest,
+ // Cost Center, Room Posting, Paid Out (headerid 1–16)
+]</code></pre>
+ <p><small>Use this API to resolve <code>descriptionunkid</code> / <code>descriptiontype</code> and <code>header</code> / <code>headerid</code> for mapping account codes in Sales, Receipt, Payment, Journal, and Incidental responses.</small></p>
+ <div class="label">Error response (Finance APIs)</div>
+ <p>On invalid auth or hotel code, the response body may contain <code>Errors.ErrorCode</code> and <code>Errors.ErrorMessage</code> as in the Authentication failure examples above (e.g. 602, 611, 612, 614).</p>
+
+  <!-- ========== SALES API (Retrieve Revenues) ========== -->
+  <h2 id="sales">Sales API — Retrieve Revenues</h2>
+  <p><strong>Source:</strong> <a href="https://api.ezeetechnosys.com/" target="_blank" rel="noopener">api.ezeetechnosys.com</a> (Finance → Retrieve Revenues)</p>
+  <p>This API returns transaction (sales/revenue) data for a given date range. It is used to pull revenue, room charges, taxes, and line-level details for posting to the accounting system. You can request data either by transaction date or by checkout date. Each transaction includes header references (guest, folio, room, source, etc.) and a <code>detail</code> array with account breakdowns.</p>
+  <div class="api-meta">
+    <span class="method">POST</span>
+    <span class="url">https://live.ipms247.com/index.php/page/service.PMSAccountAPI</span>
+  </div>
+  <p><strong>Header:</strong> Content-Type: application/json</p>
+  <div class="label">Parameter</div>
+  <table>
+    <thead><tr><th>Name</th><th>Data Type</th><th>Description</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>auth_code *</td><td>VARCHAR(300)</td><td>Unique Authentication code (from Check Hotel Authentication)</td><td>xxxxxxxxxxxxxxxxxx-xxxx-xxxx-x</td></tr>
+      <tr><td>hotel_code *</td><td>INT(11)</td><td>Unique Hotel code</td><td>00000</td></tr>
+      <tr><td>fromdate</td><td>DATE</td><td>Start date (YYYY-MM-DD)</td><td>2020-01-01</td></tr>
+      <tr><td>todate</td><td>DATE</td><td>End date (YYYY-MM-DD)</td><td>2020-01-01</td></tr>
+      <tr><td>ischeckout</td><td>Boolean</td><td>true = checkout wise; false = transaction date wise</td><td>false</td></tr>
+      <tr><td>requestfor *</td><td>VARCHAR(150)</td><td>Use Keyword &quot;XERO_GET_TRANSACTION_DATA&quot;</td><td>XERO_GET_TRANSACTION_DATA</td></tr>
+    </tbody>
+  </table>
+  <div class="label">Request</div>
+  <pre><code>{
+  "auth_code": "xxxxxxxxxxxxxxxxxx-xxxx-xxxx-x",
+  "hotel_code": "00000",
+  "fromdate": "2020-01-01",
+  "todate": "2020-01-01",
+  "ischeckout": "false",
+  "requestfor": "XERO_GET_TRANSACTION_DATA"
+}</code></pre>
+  <p><small><strong>ischeckout:</strong> &quot;true&quot; if checkout wise.</small></p>
+  <div class="label">Response</div>
+  <table>
+    <thead><tr><th>Name</th><th>Data Type</th><th>Description</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>record_id</td><td>String</td><td>Unique transaction record ID</td><td>S1-01</td></tr>
+      <tr><td>record_date</td><td>String</td><td>Transaction date (YYYY-MM-DD)</td><td>2020-01-01</td></tr>
+      <tr><td>reference1 – reference29</td><td>String</td><td>Checkin, checkout, reservation no., folio, guest name, source, bill no., room, rate type, market, etc.</td><td>See reference mapping below</td></tr>
+      <tr><td>detail</td><td>Array</td><td>Line items: detail_record_id, reference_id, reference_name, sub_ref1_id/value … sub_ref8_id/value, amount, taxper</td><td>—</td></tr>
+      <tr><td>gross_amount</td><td>Number</td><td>Gross amount</td><td>0</td></tr>
+      <tr><td>flat_discount</td><td>Number</td><td>Flat discount amount</td><td>0</td></tr>
+      <tr><td>adjustment_amount</td><td>Number</td><td>Adjustment amount</td><td>0</td></tr>
+      <tr><td>add_less_amount</td><td>Number</td><td>Add/less amount</td><td>0</td></tr>
+      <tr><td>total_amount</td><td>String</td><td>Total transaction amount</td><td>9040.0000</td></tr>
+      <tr><td>amount_paid</td><td>Number</td><td>Amount paid</td><td>0</td></tr>
+      <tr><td>balance</td><td>Number</td><td>Outstanding balance</td><td>9040</td></tr>
+    </tbody>
+  </table>
+  <div class="label">Success (array of transactions)</div>
+  <pre><code>[
+  {
+    "record_id": "S1-01",
+    "record_date": "2020-01-01",
+    "reference1": "2019-12-30",
+    "reference2": "2020-01-02",
+    "reference3": "121",
+    "reference4": "110",
+    "reference5": "Er. Dimitry Cred",
+    "reference6": "0",
+    "reference7": "Direct",
+    "reference8": "25",
+    "reference9": "",
+    "reference10": "56242",
+    "reference11": "0",
+    "reference12": "0",
+    "reference13": "101",
+    "reference14": "Sea View Room",
+    "reference15": "Double Rate",
+    "reference16": "ZEER",
+    "reference17": "Company Tax ID",
+    "reference18": "taxid",
+    "reference19": "test@test.com12aut",
+    "reference20": "address,India",
+    "reference21": "",
+    "reference22": "address",
+    "reference23": "",
+    "reference24": "",
+    "reference25": "",
+    "reference26": "India",
+    "reference27": "123123132reg",
+    "reference28": "1452700000000000181",
+    "reference29": "booking no",
+    "detail": [
+      {
+        "detail_record_id": "1111100000000100735",
+        "detail_record_date": "2020-01-01",
+        "reference_id": 1,
+        "reference_name": "Room Revenue",
+        "sub_ref1_id": 1, "sub_ref1_value": 1,
+        "sub_ref2_id": 2, "sub_ref2_value": "1111100000000000053",
+        "sub_ref3_id": 3, "sub_ref3_value": "1111100000000000006",
+        "sub_ref4_id": 4, "sub_ref4_value": "1111100000000000003",
+        "sub_ref5_id": 5, "sub_ref5_value": 1,
+        "sub_ref6_id": 6, "sub_ref6_value": "",
+        "sub_ref7_id": 7, "sub_ref7_value": "1111100000000000078",
+        "sub_ref8_id": 8, "sub_ref8_value": "1111100000000000001",
+        "amount": "7680.5500",
+        "taxper": ""
+      }
+    ],
+    "gross_amount": 0,
+    "flat_discount": 0,
+    "adjustment_amount": 0,
+    "add_less_amount": 0,
+    "total_amount": "9040.0000",
+    "amount_paid": 0,
+    "balance": 9040
+  }
+]</code></pre>
+  <p><small><strong>Reference mapping:</strong> reference1=Checkin Date, reference2=Checkout Date, reference3=Reservation No., reference4=Folio No., reference5=Guest Name, reference6=Rate Plan, reference7=Source, reference8=Bill No., reference9=Bill To Name, reference10=Voucher No., reference11=No Charge, reference12=Room Posting, reference13=Room No., reference14=Room Type, reference15=Rate Type, reference16=Market.</small></p>
+
+  <!-- ========== RECEIPT API (Retrieve Inwards Payments) ========== -->
+  <h2 id="receipt">Receipt API — Retrieve Inwards Payments</h2>
+  <p><strong>Source:</strong> <a href="https://api.ezeetechnosys.com/" target="_blank" rel="noopener">api.ezeetechnosys.com</a> (Finance → Retrieve Inwards Payments)</p>
+  <p>This API returns all receipt (inwards payment) transactions within a date range. Receipts are grouped by type: Advance Deposit, Received From Guest, and Received From Cityledger. Use this API to sync money received (payments from guests, deposits, and city ledger collections) into your accounting system. Each receipt has a transaction id, references (receipt no., guest, booking, folio, payment type, etc.), and detail lines showing debit and credit entries.</p>
+  <div class="api-meta">
+    <span class="method">POST</span>
+    <span class="url">https://live.ipms247.com/index.php/page/service.PMSAccountAPI</span>
+  </div>
+  <p><strong>Header:</strong> Content-Type: application/json</p>
+  <div class="label">Parameter</div>
+  <table>
+    <thead><tr><th>Name</th><th>Data Type</th><th>Description</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>auth_code *</td><td>VARCHAR(300)</td><td>Unique Authentication code</td><td>xxxxxxxxxxxxxxxxxx-xxxx-xxxx-x</td></tr>
+      <tr><td>hotel_code *</td><td>INT(11)</td><td>Unique Hotel code</td><td>00000</td></tr>
+      <tr><td>fromdate</td><td>DATE</td><td>Start date (YYYY-MM-DD)</td><td>2019-11-27</td></tr>
+      <tr><td>todate</td><td>DATE</td><td>End date (YYYY-MM-DD)</td><td>2019-11-27</td></tr>
+      <tr><td>requestfor *</td><td>VARCHAR(150)</td><td>Use Keyword &quot;XERO_GET_RECEIPT_DATA&quot;</td><td>XERO_GET_RECEIPT_DATA</td></tr>
+    </tbody>
+  </table>
+  <div class="label">Request</div>
+  <pre><code>{
+  "auth_code": "xxxxxxxxxxxxxxxxxx-xxxx-xxxx-x",
+  "hotel_code": "00000",
+  "fromdate": "2019-11-27",
+  "todate": "2019-11-27",
+  "requestfor": "XERO_GET_RECEIPT_DATA"
+}</code></pre>
+  <div class="label">Response</div>
+  <table>
+    <thead><tr><th>Name</th><th>Data Type</th><th>Description</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>status</td><td>String</td><td>Overall status of the response</td><td>Success</td></tr>
+      <tr><td>data</td><td>Array</td><td>Array of receipt types, each with type and data array</td><td>—</td></tr>
+      <tr><td>type</td><td>String</td><td>Receipt type: Advance Deposit, Received From Guest, Received From Cityledger</td><td>Advance Deposit</td></tr>
+      <tr><td>tranId</td><td>String</td><td>Transaction ID</td><td>R5211-27</td></tr>
+      <tr><td>tran_datetime</td><td>String</td><td>Transaction date</td><td>2019-11-27</td></tr>
+      <tr><td>reference1 – reference15</td><td>String</td><td>Receipt no., guest name, booking no., folio, bill no., checkin/out, source, market, room no., payment type, etc.</td><td>See reference mapping below</td></tr>
+      <tr><td>detail</td><td>Array</td><td>Detail lines (debit/credit entries)</td><td>—</td></tr>
+      <tr><td>gross_amount</td><td>String</td><td>Gross amount of receipt</td><td>720.0000</td></tr>
+      <tr><td>remark</td><td>String</td><td>Remarks</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <div class="label">Success</div>
+  <pre><code>{
+  "status": "Success",
+  "data": [
+    {
+      "type": "Advance Deposit",
+      "data": [
+        {
+          "tranId": "R5211-27",
+          "tran_datetime": "2019-11-27",
+          "reference1": "545445",
+          "reference2": "Cris Gamboa",
+          "reference3": "456558",
+          "reference4": "456558",
+          "reference5": "652",
+          "reference6": "891",
+          "reference7": "Cris Gamboa",
+          "reference8": "2019-11-27",
+          "reference9": "2019-12-04",
+          "reference10": "Booking.com",
+          "reference11": "23145452141",
+          "reference12": "Online",
+          "reference13": "101",
+          "reference14": "Crimpzo",
+          "reference15": "",
+          "detail": [ ... ],
+          "gross_amount": "720.0000",
+          "remark": ""
+        }
+      ]
+    },
+    { "type": "Received From Guest", "data": [ ... ] },
+    { "type": "Received From Cityledger", "data": [] }
+  ]
+}</code></pre>
+  <p><small><strong>Receipt reference mapping:</strong> reference1=Receipt No., reference2=Guest Name, reference3=Booking No., reference4=Reservation No., reference5=Folio No., reference6=Bill No., reference7=Bill To Name, reference8=Checkin Date, reference9=Checkout Date, reference10=Source, reference11=OTA Voucher No., reference12=Market, reference13=Room No., reference14=Payment Type, reference15=Credit No.</small></p>
+
+  <!-- ========== PAYMENT API (Retrieve Outwards Payments) ========== -->
+  <h2 id="payment">Payment API — Retrieve Outwards Payments</h2>
+  <p><strong>Source:</strong> <a href="https://api.ezeetechnosys.com/" target="_blank" rel="noopener">api.ezeetechnosys.com</a> (Finance → Retrieve Outwards Payments)</p>
+  <p>This API returns outbound payment and refund data for a date range. It includes General Expense (e.g. paid outs), Advance Deposit Refund, Guest Refund, and Cityledger Refund. Use this API to post payments and refunds from the PMS to your FAS so that both systems stay in sync. Each payment record has voucher and reference fields plus detail lines with <code>tran_type</code> (Dr/Cr) and account references.</p>
+  <div class="api-meta">
+    <span class="method">POST</span>
+    <span class="url">https://live.ipms247.com/index.php/page/service.PMSAccountAPI</span>
+  </div>
+  <p><strong>Header:</strong> Content-Type: application/json</p>
+  <div class="label">Parameter</div>
+  <table>
+    <thead><tr><th>Name</th><th>Data Type</th><th>Description</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>auth_code *</td><td>VARCHAR(300)</td><td>Unique Authentication code</td><td>xxxxxxxxxxxxxxxxxx-xxxx-xxxx-x</td></tr>
+      <tr><td>hotel_code *</td><td>INT(11)</td><td>Unique Hotel code</td><td>00000</td></tr>
+      <tr><td>fromdate</td><td>DATE</td><td>Start date (YYYY-MM-DD)</td><td>2019-09-01</td></tr>
+      <tr><td>todate</td><td>DATE</td><td>End date (YYYY-MM-DD)</td><td>2019-09-30</td></tr>
+      <tr><td>requestfor *</td><td>VARCHAR(150)</td><td>Use Keyword &quot;XERO_GET_PAYMENT_DATA&quot;</td><td>XERO_GET_PAYMENT_DATA</td></tr>
+    </tbody>
+  </table>
+  <div class="label">Request</div>
+  <pre><code>{
+  "auth_code": "xxxxxxxxxxxxxxxxxx-xxxx-xxxx-x",
+  "hotel_code": "00000",
+  "fromdate": "2019-09-01",
+  "todate": "2019-09-30",
+  "requestfor": "XERO_GET_PAYMENT_DATA"
+}</code></pre>
+  <div class="label">Response</div>
+  <table>
+    <thead><tr><th>Name</th><th>Data Type</th><th>Description</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>status</td><td>String</td><td>Overall status of the response</td><td>Success</td></tr>
+      <tr><td>data</td><td>Array</td><td>Array of payment types, each with type and data array</td><td>—</td></tr>
+      <tr><td>type</td><td>String</td><td>Payment type: General Expense, Advance Deposit Refund, Guest Refund, Cityledger Refund</td><td>General Expense</td></tr>
+      <tr><td>tranId / reference1–15</td><td>String</td><td>Voucher no., guest name, booking no., folio, bill no., checkin/out, source, market, room no., payment type, etc.</td><td>See reference mapping below</td></tr>
+      <tr><td>detail</td><td>Array</td><td>Detail lines with sub_reference1_id/value (or sub_ref1_id/value), tran_type (Dr/Cr), amount</td><td>—</td></tr>
+      <tr><td>gross_amount</td><td>String</td><td>Gross amount of payment/refund</td><td>—</td></tr>
+      <tr><td>remark</td><td>String</td><td>Remarks</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <div class="label">Success</div>
+  <pre><code>{
+  "status": "Success",
+  "data": [
+    { "type": "General Expense", "data": [ ... ] },
+    { "type": "Advance Deposit Refund", "data": [ ... ] },
+    { "type": "Guest Refund", "data": [ ... ] },
+    { "type": "Cityledger Refund", "data": [ ... ] }
+  ]
+}</code></pre>
+  <p><small>Payment items use <code>reference1</code>=Voucher No., <code>reference2</code>=Guest Name, <code>reference3</code>=Booking No., <code>reference4</code>=Reservation No., <code>reference5</code>=Folio No., <code>reference6</code>=Bill No., <code>reference7</code>=Bill To Name, <code>reference8</code>=Checkin Date, <code>reference9</code>=Checkout Date, <code>reference10</code>=Business Source, <code>reference11</code>=OTA Voucher No., <code>reference12</code>=Market, <code>reference13</code>=Room No., <code>reference14</code>=Payment Type, <code>reference15</code>=Credit Number. Detail lines use <code>sub_reference1_id</code>/<code>sub_reference1_value</code> (Payment API) or <code>sub_ref1_id</code>/<code>sub_ref1_value</code> (Receipt/Journal).</small></p>
+
+  <!-- ========== JOURNAL API (Retrieve Journals) ========== -->
+  <h2 id="journal">Journal API — Retrieve Journals</h2>
+  <p><strong>Source:</strong> <a href="https://api.ezeetechnosys.com/" target="_blank" rel="noopener">api.ezeetechnosys.com</a> (Finance → Retrieve Journals)</p>
+  <p>This API returns general journal (transfer) entries for a date range. It covers Advance Deposit Transfer, Folio Transfer, Cityledger Transfer, and Cityledger Commission. Use this API when you need to post internal transfers—for example moving advance deposit to guest ledger or transferring balances between folios—into your accounting system. Response structure is similar to Receipt and Payment APIs, with type-grouped data and detail lines.</p>
+  <div class="api-meta">
+    <span class="method">POST</span>
+    <span class="url">https://live.ipms247.com/index.php/page/service.PMSAccountAPI</span>
+  </div>
+  <p><strong>Header:</strong> Content-Type: application/json</p>
+  <div class="label">Parameter</div>
+  <table>
+    <thead><tr><th>Name</th><th>Data Type</th><th>Description</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>auth_code *</td><td>VARCHAR(300)</td><td>Unique Authentication code</td><td>xxxxxxxxxxxxxxxxxx-xxxx-xxxx-x</td></tr>
+      <tr><td>hotel_code *</td><td>INT(11)</td><td>Unique Hotel code</td><td>00000</td></tr>
+      <tr><td>fromdate</td><td>DATE</td><td>Start date (YYYY-MM-DD)</td><td>2019-11-27</td></tr>
+      <tr><td>todate</td><td>DATE</td><td>End date (YYYY-MM-DD)</td><td>2019-11-27</td></tr>
+      <tr><td>requestfor *</td><td>VARCHAR(150)</td><td>Use Keyword &quot;XERO_GENERAL_JOURNAL_INFO&quot;</td><td>XERO_GENERAL_JOURNAL_INFO</td></tr>
+    </tbody>
+  </table>
+  <div class="label">Request</div>
+  <pre><code>{
+  "auth_code": "xxxxxxxxxxxxxxxxxx-xxxx-xxxx-x",
+  "hotel_code": "00000",
+  "fromdate": "2019-11-27",
+  "todate": "2019-11-27",
+  "requestfor": "XERO_GENERAL_JOURNAL_INFO"
+}</code></pre>
+  <div class="label">Response</div>
+  <table>
+    <thead><tr><th>Name</th><th>Data Type</th><th>Description</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>status</td><td>String</td><td>Overall status of the response</td><td>Success</td></tr>
+      <tr><td>data</td><td>Array</td><td>Array of journal types, each with type and data array</td><td>—</td></tr>
+      <tr><td>type</td><td>String</td><td>Journal type: Advance Deposit Transfer, Folio Transfer, Cityledger Transfer, Cityledger Commission</td><td>Advance Deposit Transfer</td></tr>
+      <tr><td>tranId / reference1–14</td><td>String</td><td>Voucher no., guest name, booking no., folio, bill no., checkin/out, source, OTA voucher, room no., etc.</td><td>See reference mapping below</td></tr>
+      <tr><td>detail</td><td>Array</td><td>Detail lines with account references and Dr/Cr amounts</td><td>—</td></tr>
+      <tr><td>gross_amount</td><td>String</td><td>Gross amount of journal entry</td><td>—</td></tr>
+      <tr><td>remark</td><td>String</td><td>Remarks</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <div class="label">Success</div>
+  <pre><code>{
+  "status": "Success",
+  "data": [
+    { "type": "Advance Deposit Transfer", "data": [ ... ] },
+    { "type": "Folio Transfer", "data": [ ... ] },
+    { "type": "Cityledger Transfer", "data": [] },
+    { "type": "Cityledger Commission", "data": [ ... ] }
+  ]
+}</code></pre>
+  <p><small>Journal items use reference1=Voucher No., reference2=Guest Name, reference3=Booking No., reference4=Reservation No., reference5=Folio No., reference6=Bill No., reference7=Bill To Name, reference8=Checkin Date, reference9=Checkout Date, reference10=Source, reference11=OTA Voucher No., reference12–13=empty, reference14=Room No.</small></p>
+
+  <!-- ========== INCIDENTAL API (Retrieve Incidental Invoices) ========== -->
+  <h2 id="incidental">Incidental API — Retrieve Incidental Invoices</h2>
+  <p><strong>Source:</strong> <a href="https://api.ezeetechnosys.com/" target="_blank" rel="noopener">api.ezeetechnosys.com</a> (Finance → Retrieve Incidental Invoices)</p>
+  <p>This API returns miscellaneous sales (e.g. extra charges, minibar, laundry) that are billed outside the main room folio. Data is grouped under types such as &quot;Misc. Sales&quot;. Use this API to fetch non-room revenue and post it to the correct revenue and tax accounts in your FAS. Each incidental record includes guest name, voucher number, invoice number, bill-to name, and line-level detail with amounts and account references.</p>
+  <div class="api-meta">
+    <span class="method">POST</span>
+    <span class="url">https://live.ipms247.com/index.php/page/service.PMSAccountAPI</span>
+  </div>
+  <p><strong>Header:</strong> Content-Type: application/json</p>
+  <div class="label">Parameter</div>
+  <table>
+    <thead><tr><th>Name</th><th>Data Type</th><th>Description</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>auth_code *</td><td>VARCHAR(300)</td><td>Unique Authentication code</td><td>xxxxxxxxxxxxxxxxxx-xxxx-xxxx-x</td></tr>
+      <tr><td>hotel_code *</td><td>INT(11)</td><td>Unique Hotel code</td><td>00000</td></tr>
+      <tr><td>fromdate</td><td>DATE</td><td>Start date (YYYY-MM-DD)</td><td>2019-11-27</td></tr>
+      <tr><td>todate</td><td>DATE</td><td>End date (YYYY-MM-DD)</td><td>2019-11-27</td></tr>
+      <tr><td>requestfor *</td><td>VARCHAR(150)</td><td>Use Keyword &quot;XERO_INCIDENTAL_INVOICE&quot;</td><td>XERO_INCIDENTAL_INVOICE</td></tr>
+    </tbody>
+  </table>
+  <div class="label">Request</div>
+  <pre><code>{
+  "auth_code": "xxxxxxxxxxxxxxxxxx-xxxx-xxxx-x",
+  "hotel_code": "00000",
+  "fromdate": "2019-11-27",
+  "todate": "2019-11-27",
+  "requestfor": "XERO_INCIDENTAL_INVOICE"
+}</code></pre>
+  <div class="label">Response</div>
+  <table>
+    <thead><tr><th>Name</th><th>Data Type</th><th>Description</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>status</td><td>String</td><td>Overall status of the response</td><td>Success</td></tr>
+      <tr><td>data</td><td>Array</td><td>Array of incidental types, each with type and data array</td><td>—</td></tr>
+      <tr><td>type</td><td>String</td><td>Incidental type (e.g. Misc. Sales)</td><td>Misc. Sales</td></tr>
+      <tr><td>tranId</td><td>String</td><td>Transaction ID</td><td>MS3598-28</td></tr>
+      <tr><td>tran_datetime</td><td>String</td><td>Transaction date</td><td>2019-11-27</td></tr>
+      <tr><td>reference1</td><td>String</td><td>Guest Name</td><td>Vikram</td></tr>
+      <tr><td>reference2</td><td>String</td><td>Voucher No.</td><td>5215645122</td></tr>
+      <tr><td>reference3</td><td>String</td><td>Invoice No.</td><td>255847</td></tr>
+      <tr><td>reference4</td><td>String</td><td>Bill To Name</td><td>Vikram</td></tr>
+      <tr><td>detail</td><td>Array</td><td>Line-level detail with amounts and account references</td><td>—</td></tr>
+      <tr><td>gross_amount</td><td>Number</td><td>Gross amount of incidental invoice</td><td>1076.37</td></tr>
+      <tr><td>remark</td><td>String</td><td>Remarks</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <div class="label">Success</div>
+  <pre><code>{
+  "status": "Success",
+  "data": [
+    {
+      "type": "Misc. Sales",
+      "data": [
+        {
+          "tranId": "MS3598-28",
+          "tran_datetime": "2019-11-27",
+          "reference1": "Vikram",
+          "reference2": "5215645122",
+          "reference3": "255847",
+          "reference4": "Vikram",
+          "detail": [ ... ],
+          "gross_amount": 1076.37,
+          "remark": ""
+        }
+      ]
+    }
+  ]
+}</code></pre>
+  <p><small>Incidental: reference1=Guest Name, reference2=Voucher No., reference3=Invoice No., reference4=Bill To Name.</small></p>
+
+  <!-- ========== ACCOUNT REFERENCES ========== -->
+  <h2 id="account-ref">Account References</h2>
+  <p><strong>Source:</strong> <a href="https://api.ezeetechnosys.com/" target="_blank" rel="noopener">api.ezeetechnosys.com</a> (Finance)</p>
+  <p>The table below lists all account heads and their sub-heads used in the API responses, as documented on the eZee Connectivity Portal. The <code>reference_id</code> and <code>reference_name</code> in transaction details map to these heads (e.g. 1 = Room Revenue, 5 = Taxes, 6 = Payment Type, 8 = Guest Ledger). The <code>sub_ref1_id</code> through <code>sub_ref8_id</code> and their values map to the sub-heads (e.g. Room Name, Rate Type, Source, Market Code). Use this table together with the Configuration API (Retrieve Financial Accounts) to resolve IDs to human-readable names when building journal entries in your FAS.</p>
+  <table>
+    <thead>
+      <tr><th>Header ID</th><th>Account Head</th><th>Account Sub Head</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Room Revenue</td><td>(1) Single Ledger, (2) Room Name, (3) Room Type, (4) Rate Type, (5) Room Charge type, (6) Room Sales Slab Tax, (7) Source, (8) Market Code</td></tr>
+      <tr><td>2</td><td>Extra Charges</td><td>(1) Single Ledger, (2) Extra charge wise</td></tr>
+      <tr><td>3</td><td>Discount</td><td>(1) Single Ledger, (2) Discount wise</td></tr>
+      <tr><td>4</td><td>Adjustment</td><td>(1) Single Ledger</td></tr>
+      <tr><td>5</td><td>Taxes</td><td>(1) Single Ledger, (2) Tax wise, (3) Slab Tax wise</td></tr>
+      <tr><td>6</td><td>Payment Type</td><td>(1) Single Ledger, (2) Payment type wise</td></tr>
+      <tr><td>7</td><td>Folio Transfer</td><td>(1) Single Ledger</td></tr>
+      <tr><td>8</td><td>Guest Ledger</td><td>(1) Single Ledger, (2) Guest Name, (3) Business Source, (4) Room Name, (5) Room Type, (6) Folio No., (7) Bill To Name</td></tr>
+      <tr><td>9</td><td>Guest Ledger - Customer</td><td>(1) Single ledger, (2) Guest Name, (3) Bill To Name</td></tr>
+      <tr><td>10</td><td>City Ledger</td><td>(1) Single Ledger, (2) City Ledger wise</td></tr>
+      <tr><td>11</td><td>City Ledger - Customer</td><td>(1) Single Ledger, (2) City Ledger</td></tr>
+      <tr><td>12</td><td>City Ledger Contra</td><td>(1) Single Ledger</td></tr>
+      <tr><td>13</td><td>Advance from Guest</td><td>(1) Single Ledger</td></tr>
+      <tr><td>14</td><td>Cost Center</td><td>(1) Single Ledger, (2) Room Name</td></tr>
+      <tr><td>15</td><td>Room Posting</td><td>(1) Single Ledger, (2) Outlet Wise, (3) Tax percentage wise</td></tr>
+      <tr><td>16</td><td>Paid Out</td><td>(1) Single Ledger, (2) Paid Out Wise</td></tr>
+    </tbody>
+  </table>
+ 
+  <hr style="border-color: var(--border); margin: 2rem 0;">
+  <p class="subtitle" style="margin-bottom: 1rem;">Online PMS → FAS API Documentation · IPMS247 / eZee</p>
+
+    </main>
+  </div>
+</body>
+</html>
